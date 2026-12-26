@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\EncryptsRouteKey;
 use Illuminate\Database\Eloquent\Model;
 
 class Enquiry extends Model
 {
+    use EncryptsRouteKey;
+
     protected $fillable = [
         'type',
         'name',

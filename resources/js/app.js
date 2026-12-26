@@ -47,6 +47,203 @@ Alpine.store('toasts', {
 });
 
 /* ------------------------------------------------------------------ *
+ * Admin shell — sidebar collapse (desktop) / drawer (mobile)
+ * ------------------------------------------------------------------ */
+Alpine.store('admin', {
+    collapsed: (() => {
+        try {
+            return localStorage.getItem('kl.admin.collapsed') === '1';
+        } catch (e) {
+            return false;
+        }
+    })(),
+    mobileOpen: false,
+    toggle() {
+        if (window.innerWidth <= 900) {
+            this.mobileOpen = !this.mobileOpen;
+        } else {
+            this.collapsed = !this.collapsed;
+            try {
+                localStorage.setItem('kl.admin.collapsed', this.collapsed ? '1' : '0');
+            } catch (e) {
+                /* ignore */
+            }
+        }
+    },
+    openMobile() {
+        this.mobileOpen = true;
+    },
+    closeMobile() {
+        this.mobileOpen = false;
+    },
+});
+
+/* ------------------------------------------------------------------ *
+ * Admin UI helpers — modals, confirmation and popup forms
+ * ------------------------------------------------------------------ */
+let pendingForm = null;
+
+window.AdminUI = {
+    openModal(id) {
+        document.getElementById(id)?.classList.add('show');
+    },
+    closeModal(id) {
+        document.getElementById(id)?.classList.remove('show');
+    },
+
+    /* Styled delete confirmation for a <form> */
+    confirmDelete(text, form) {
+        pendingForm = form;
+        const t = document.getElementById('confirmText');
+        if (t) t.textContent = text;
+        this.openModal('confirmModal');
+    },
+    submitConfirmed() {
+        const form = pendingForm;
+        pendingForm = null;
+        this.closeModal('confirmModal');
+        if (!form) return;
+        if (document.body?.dataset.app === 'admin') {
+            this.runSubmit(form, ['Validating your input', 'Removing the record']);
+        } else {
+            form.submit();
+        }
+    },
+
+    /* Drive the full-screen progress overlay, then submit the form for real. */
+    runSubmit(form, steps) {
+        const store = window.Alpine.store('submitState');
+        const list = steps || this.submitSteps(form);
+        store.active = true;
+        store.progress = 0;
+        store.label = list[0];
+
+        let i = 0;
+        const timer = setInterval(() => {
+            store.progress = Math.min(100, store.progress + 6);
+            i = Math.min(Math.floor(store.progress / (100 / list.length)), list.length - 1);
+            store.label = list[i];
+            if (store.progress >= 100) {
+                clearInterval(timer);
+                form.submit();
+            }
+        }, 55);
+    },
+
+    /* Drive the overlay for a full page navigation (link / browser request). */
+    runNav() {
+        const store = window.Alpine.store('submitState');
+        if (store.active) return;
+        store.active = true;
+        store.progress = 0;
+        store.label = 'Loading page\u2026';
+
+        const timer = setInterval(() => {
+            store.progress = Math.min(90, store.progress + 7);
+            if (store.progress >= 90) clearInterval(timer);
+        }, 90);
+    },
+
+    /* Step messages shown during a submission (validating → upload → saving). */
+    submitSteps(form) {
+        const method = (form.querySelector('input[name="_method"]')?.value || form.getAttribute('method') || 'POST').toUpperCase();
+        const hasFiles = Array.from(form.querySelectorAll('input[type="file"]')).some((i) => i.files && i.files.length);
+        const steps = ['Validating your input'];
+        if (hasFiles) steps.push('Uploading your files');
+        steps.push(method === 'DELETE' ? 'Removing the record' : 'Saving your changes');
+        return steps;
+    },
+
+    /* Load a create/edit page into the popup form modal */
+    openFormModal(url) {
+        const host = document.getElementById('formModal');
+        const body = document.getElementById('formModalBody');
+        const title = document.getElementById('formModalTitle');
+        if (!host || !body) {
+            window.location.href = url;
+            return;
+        }
+        title.textContent = 'Loading…';
+        body.innerHTML = '<div class="modal-loading">Loading form…</div>';
+        host.classList.add('show');
+
+        fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then((r) => r.text())
+            .then((html) => {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const wrap = doc.querySelector('.view-wrap');
+                if (!wrap) {
+                    window.location.href = url;
+                    return;
+                }
+                const heading = wrap.querySelector('.view-head h2');
+                title.textContent = heading ? heading.textContent.trim() : 'Form';
+                wrap.querySelector('.view-head')?.remove();
+                body.innerHTML = wrap.innerHTML;
+                body.scrollTop = 0;
+                if (window.Alpine && window.Alpine.initTree) {
+                    window.Alpine.initTree(body);
+                }
+            })
+            .catch(() => {
+                body.innerHTML = '<p class="field-error">Could not load the form. Please refresh and try again.</p>';
+            });
+    },
+};
+
+/* Intercept edit links → open them in the popup modal.
+   "New" / create links are NOT intercepted: they open their own full page. */
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link || e.defaultPrevented || link.target === '_blank' || link.hasAttribute('data-no-modal')) {
+        return;
+    }
+    let url;
+    try {
+        url = new URL(link.getAttribute('href'), window.location.origin);
+    } catch (err) {
+        return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (/\/edit$/.test(url.pathname)) {
+        e.preventDefault();
+        window.AdminUI.openFormModal(url.href);
+    }
+});
+
+/* Intercept native confirm() delete forms → styled modal */
+document.addEventListener(
+    'submit',
+    (e) => {
+        const form = e.target;
+        const attr = form.getAttribute('onsubmit') || '';
+        if (!/confirm\s*\(/.test(attr)) return;
+        e.preventDefault();
+        const match = attr.match(/confirm\s*\(\s*(['"])([\s\S]*?)\1/);
+        window.AdminUI.confirmDelete(match ? match[2] : 'Are you sure you want to delete this?', form);
+    },
+    true
+);
+
+/* ------------------------------------------------------------------ *
+ * Topbar quick search
+ * ------------------------------------------------------------------ */
+Alpine.data('adminSearch', (items = []) => ({
+    q: '',
+    open: false,
+    items,
+    get results() {
+        const needle = this.q.trim().toLowerCase();
+        if (!needle) return [];
+        return this.items.filter((i) => i.label.toLowerCase().includes(needle)).slice(0, 7);
+    },
+    go(url) {
+        window.AdminUI.runNav();
+        window.location.href = url;
+    },
+}));
+
+/* ------------------------------------------------------------------ *
  * Mobile navigation drawer
  * ------------------------------------------------------------------ */
 Alpine.data('mobileNav', () => ({
@@ -122,6 +319,32 @@ Alpine.data('submitForm', () => ({
                 form.submit();
             }
         }, 70);
+    },
+}));
+
+/* ------------------------------------------------------------------ *
+ * Reservation form — autofill guest details from the selected profile
+ * ------------------------------------------------------------------ */
+Alpine.data('guestAutofill', () => ({
+    fill(event) {
+        const option = event.target.selectedOptions[0];
+        const form = this.$el.closest('form');
+        if (!form) {
+            return;
+        }
+        const set = (name, value) => {
+            const field = form.querySelector(`[name="${name}"]`);
+            if (field) field.value = value || '';
+        };
+        if (!option || !option.value) {
+            set('guest_name', '');
+            set('guest_email', '');
+            set('guest_phone', '');
+            return;
+        }
+        set('guest_name', option.dataset.name);
+        set('guest_email', option.dataset.email);
+        set('guest_phone', option.dataset.phone);
     },
 }));
 
@@ -220,5 +443,74 @@ Alpine.data('seoEditor', (config = {}) => ({
 }));
 
 document.addEventListener('DOMContentLoaded', initReveal);
+
+/* ------------------------------------------------------------------ *
+ * Admin — intercept every non-GET form submit and show the progress
+ * overlay before the request goes out. Scoped to admin pages only so
+ * the public booking/contact forms keep their own submit flow.
+ * ------------------------------------------------------------------ */
+function initAdminSubmitOverlay() {
+    if (document.body?.dataset.app !== 'admin') return;
+
+    document.addEventListener(
+        'submit',
+        (e) => {
+            if (e.defaultPrevented) return;
+            const form = e.target;
+            if (!(form instanceof HTMLFormElement)) return;
+            if ((form.getAttribute('method') || 'get').toLowerCase() === 'get') return;
+            if (form.hasAttribute('data-no-loader')) return;
+            if (!form.checkValidity()) return;
+
+            e.preventDefault();
+            window.AdminUI.runSubmit(form);
+        },
+        true
+    );
+}
+
+document.addEventListener('DOMContentLoaded', initAdminSubmitOverlay);
+
+/* ------------------------------------------------------------------ *
+ * Admin — show the progress overlay while navigating to another page.
+ * Links that trigger a download (or that opt out with data-no-loader)
+ * are ignored so the overlay never gets stuck.
+ * ------------------------------------------------------------------ */
+function initAdminNavOverlay() {
+    if (document.body?.dataset.app !== 'admin') return;
+
+    // Never leave a stuck overlay when a page is restored from bfcache.
+    window.addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        const store = window.Alpine.store('submitState');
+        store.active = false;
+        store.progress = 0;
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-no-loader')) return;
+
+        const href = link.getAttribute('href') || '';
+        if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+
+        let url;
+        try {
+            url = new URL(href, window.location.origin);
+        } catch (err) {
+            return;
+        }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+
+        window.AdminUI.runNav();
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initAdminNavOverlay);
 
 Alpine.start();

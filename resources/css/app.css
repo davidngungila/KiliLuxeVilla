@@ -196,6 +196,25 @@
         font-weight: 700;
         padding: 0.35rem 0.8rem;
     }
+
+    .icon-action {
+        display: inline-grid;
+        place-items: center;
+        height: 2rem;
+        width: 2rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        color: rgba(18, 37, 26, 0.6);
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .icon-action:hover {
+        border-color: rgba(11, 134, 36, 0.4);
+        color: var(--color-brand);
+    }
+    .icon-action.is-danger:hover {
+        border-color: rgba(239, 68, 68, 0.4);
+        color: #dc2626;
+    }
 }
 
 @layer utilities {

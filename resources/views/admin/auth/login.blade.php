@@ -1,6 +1,6 @@
 @php $brand = config('site.brand'); @endphp
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,52 +10,45 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/admin.css', 'resources/js/app.js'])
 </head>
-<body class="grid min-h-full place-items-center bg-brand-deep px-4 py-10"
-      x-data
-      x-init="@if ($errors->any()) $store.toasts.push(@js($errors->first()), 'error'); @endif">
+<body x-data>
 
-    <div class="w-full max-w-md">
-        <div class="mb-8 text-center">
-            <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-brand font-display text-2xl font-bold text-white shadow-soft">KL</span>
-            <h1 class="mt-5 font-display text-2xl font-bold text-white">{{ $brand['name'] }}</h1>
-            <p class="mt-1 text-sm text-white/50">SEO &amp; Keyword Management</p>
-        </div>
+    <div id="loginScreen">
+        <div class="login-card">
+            <div class="login-mark">
+                <span style="font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:#fff;">KL</span>
+            </div>
+            <h1>{{ $brand['short'] }}</h1>
+            <p class="login-sub">Sign in to manage reservations, guests, revenue and SEO for Kili Luxe Villa.</p>
 
-        <div class="rounded-2xl border border-white/10 bg-white p-6 shadow-card sm:p-8">
-            <h2 class="font-display text-lg font-bold text-ink">Administrator sign in</h2>
-            <p class="mt-1 text-sm text-ink/55">Sign in to manage page SEO and keywords.</p>
+            @if ($errors->any())
+                <div class="login-error" style="display:block;">{{ $errors->first() }}</div>
+            @endif
 
-            <form method="POST" action="{{ route('admin.login.store') }}" class="mt-6 space-y-4">
+            <form method="POST" action="{{ route('admin.login.store') }}">
                 @csrf
 
-                <div>
-                    <label for="email" class="mb-1.5 block text-sm font-bold text-ink">Email address</label>
-                    <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-                           autocomplete="username" class="input @error('email') is-invalid @enderror" placeholder="you@kililuxevilla.com">
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="you@kililuxevilla.com" required autofocus autocomplete="username">
                 </div>
 
-                <div>
-                    <label for="password" class="mb-1.5 block text-sm font-bold text-ink">Password</label>
-                    <input id="password" name="password" type="password" required
-                           autocomplete="current-password" class="input" placeholder="••••••••">
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password">
                 </div>
 
-                <label class="flex items-center gap-2 text-sm font-medium text-ink/70">
-                    <input type="checkbox" name="remember" value="1" class="h-4 w-4 rounded border-black/20 text-brand focus:ring-brand">
+                <label style="display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:var(--coffee-700);margin-bottom:18px;">
+                    <input type="checkbox" name="remember" value="1" style="width:auto;">
                     Keep me signed in
                 </label>
 
-                <button type="submit" class="btn btn-green w-full">Sign in</button>
+                <button type="submit" class="btn btn-primary btn-block">Sign in to dashboard</button>
             </form>
         </div>
-
-        <p class="mt-6 text-center text-xs text-white/35">
-            Restricted area · administrators only
-        </p>
     </div>
 
     @include('partials.toasts')

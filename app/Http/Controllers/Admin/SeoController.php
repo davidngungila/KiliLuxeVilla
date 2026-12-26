@@ -15,15 +15,15 @@ class SeoController extends Controller
     public function index(SeoManager $seo): View
     {
         $pages = collect(SeoManager::pageKeys())
-            ->map(fn (string $key) => $seo->resolve($key))
+            ->mapWithKeys(fn (string $key) => [$key => $seo->resolve($key)])
             ->all();
 
         return view('admin.seo.index', compact('pages'));
     }
 
-    public function edit(SeoManager $seo, string $pageKey): View
+    public function edit(SeoManager $seo, string $page): View
     {
-        $this->ensurePage($pageKey);
+        $pageKey = $this->decodePage($page);
 
         return view('admin.seo.edit', [
             'meta' => $seo->resolve($pageKey),
@@ -33,9 +33,9 @@ class SeoController extends Controller
         ]);
     }
 
-    public function update(Request $request, SeoManager $seo, string $pageKey): RedirectResponse
+    public function update(Request $request, SeoManager $seo, string $page): RedirectResponse
     {
-        $this->ensurePage($pageKey);
+        $pageKey = $this->decodePage($page);
 
         $data = $request->validate([
             'slug' => ['nullable', 'string', 'max:255'],
@@ -66,13 +66,20 @@ class SeoController extends Controller
         SeoMeta::updateOrCreate(['page_key' => $pageKey], $data);
 
         return redirect()
-            ->route('admin.seo.edit', $pageKey)
+            ->route('admin.seo.edit', encrypt_id($pageKey))
             ->with('success', 'SEO settings saved for "'.$data['label'].'".');
     }
 
-    protected function ensurePage(string $pageKey): void
+    /**
+     * Resolve an encrypted URL token back into a valid page key.
+     */
+    protected function decodePage(string $token): string
     {
-        abort_unless(in_array($pageKey, SeoManager::pageKeys(), true), 404);
+        $pageKey = decrypt_id($token);
+
+        abort_unless($pageKey && in_array($pageKey, SeoManager::pageKeys(), true), 404);
+
+        return $pageKey;
     }
 
     /**

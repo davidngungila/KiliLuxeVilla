@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminUserSeeder::class,
+            MisSeeder::class,
             SeoMetaSeeder::class,
             KeywordSeeder::class,
         ]);

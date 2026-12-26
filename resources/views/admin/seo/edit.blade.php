@@ -17,7 +17,7 @@
         ];
     @endphp
 
-    <form method="POST" action="{{ route('admin.seo.update', $pageKey) }}"
+    <form method="POST" action="{{ route('admin.seo.update', encrypt_id($pageKey)) }}"
           x-data="seoEditor({!! json_encode($config, JSON_UNESCAPED_SLASHES) !!})"
           @submit="if (!$el.reportValidity()) { $event.preventDefault(); }">
         @csrf
@@ -26,7 +26,7 @@
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
                 @foreach ($pages as $key)
-                    <a href="{{ route('admin.seo.edit', $key) }}"
+                    <a href="{{ route('admin.seo.edit', encrypt_id($key)) }}"
                        class="rounded-full px-3.5 py-1.5 text-xs font-bold transition {{ $key === $pageKey ? 'bg-brand text-white' : 'border border-black/10 bg-white text-ink/70 hover:border-brand/40' }}">
                         {{ config('seo.pages.'.$key.'.label') }}
                     </a>

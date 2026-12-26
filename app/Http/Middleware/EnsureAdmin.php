@@ -11,7 +11,12 @@ class EnsureAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! Auth::check() || ! Auth::user()->is_admin) {
+        $user = Auth::user();
+
+        $isStaff = $user && $user->active
+            && ($user->is_admin || array_key_exists((string) $user->role, config('mis.roles')));
+
+        if (! $isStaff) {
             if ($request->expectsJson()) {
                 abort(403);
             }

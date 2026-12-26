@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
 
 if (! function_exists('wa_url')) {
@@ -32,5 +33,81 @@ if (! function_exists('current_route')) {
     function current_route(): ?string
     {
         return Route::currentRouteName();
+    }
+}
+
+if (! function_exists('encrypt_id')) {
+    /**
+     * Encrypt a numeric id into a URL-safe token for use in route segments.
+     * Every admin/MIS id that appears in a URL must pass through here.
+     */
+    function encrypt_id(int|string|null $id): ?string
+    {
+        if ($id === null || $id === '') {
+            return null;
+        }
+
+        return rtrim(strtr(Crypt::encryptString((string) $id), '+/', '-_'), '=');
+    }
+}
+
+if (! function_exists('decrypt_id')) {
+    /**
+     * Decrypt a URL-safe token back into its original id, or null when invalid.
+     */
+    function decrypt_id(?string $token): ?string
+    {
+        if (! $token) {
+            return null;
+        }
+
+        $b64 = strtr($token, '-_', '+/');
+        $b64 .= str_repeat('=', (4 - strlen($b64) % 4) % 4);
+
+        try {
+            return Crypt::decryptString($b64);
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+}
+
+if (! function_exists('setting')) {
+    /**
+     * Read a persisted system setting (M16) with an optional fallback.
+     */
+    function setting(string $key, mixed $default = null): mixed
+    {
+        return \App\Models\Setting::get($key, $default);
+    }
+}
+
+if (! function_exists('money')) {
+    /**
+     * Format a monetary amount using the configured currency.
+     */
+    function money(float|int|string|null $amount, ?string $currency = null): string
+    {
+        $currency = $currency ?: (string) setting('currency', 'USD');
+
+        $symbol = [
+            'USD' => '$',
+            'TZS' => 'TSh ',
+            'EUR' => '€',
+            'GBP' => '£',
+            'KES' => 'KSh ',
+        ][$currency] ?? ($currency . ' ');
+
+        return $symbol . number_format((float) $amount, 2);
+    }
+}
+
+if (! function_exists('audit_log')) {
+    /**
+     * Record an audit-log entry for an important action (M15).
+     */
+    function audit_log(string $action, mixed $subject = null, ?string $description = null): void
+    {
+        \App\Models\AuditLog::record($action, $subject, $description);
     }
 }

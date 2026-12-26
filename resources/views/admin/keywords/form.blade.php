@@ -9,11 +9,13 @@
 @section('heading', $isEdit ? 'Edit keyword' : 'Add keyword')
 @section('subheading', $isEdit ? $keyword->phrase : 'Track a new search phrase')
 
+@section('back')
+    <a href="{{ route('admin.keywords.index') }}" class="btn btn-green btn-sm">← All keywords</a>
+@endsection
+
 @section('content')
     <div class="mx-auto max-w-2xl">
-        <a href="{{ route('admin.keywords.index') }}" class="text-xs font-bold text-ink/50 transition hover:text-brand">← All keywords</a>
-
-        <form method="POST" action="{{ $action }}" class="mt-4 rounded-2xl border border-black/5 bg-white p-6 shadow-soft sm:p-8">
+        <form method="POST" action="{{ $action }}" class="rounded-2xl border border-black/5 bg-white p-6 shadow-soft sm:p-8">
             @csrf
             @if ($isEdit)
                 @method('PUT')

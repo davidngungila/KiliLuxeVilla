@@ -51,7 +51,7 @@
                                 @endif
                             </td>
                             <td class="px-5 py-4 text-right">
-                                <a href="{{ route('admin.seo.edit', $key) }}" class="btn btn-green px-4 py-2 text-xs">
+                                <a href="{{ route('admin.seo.edit', encrypt_id($key)) }}" class="btn btn-green px-4 py-2 text-xs">
                                     <x-admin.icon name="edit" class="h-3.5 w-3.5" /> Edit
                                 </a>
                             </td>
