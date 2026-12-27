@@ -53,7 +53,7 @@
         }
     </style>
 </head>
-<body x-data>
+<body x-data data-app="admin">
 
     <div id="loginScreen">
         <div class="login-card">
@@ -91,5 +91,6 @@
     </div>
 
     @include('partials.toasts')
+    @include('partials.admin-loading')
 </body>
 </html>
