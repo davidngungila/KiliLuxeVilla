@@ -63,6 +63,70 @@ Route::prefix('admin')->name('admin.')->group(function () {
         /* M1 — Dashboard */
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+        /*
+        |------------------------------------------------------------------
+        | In-progress modules
+        |------------------------------------------------------------------
+        | These modules are exposed in the sidebar but not built yet. Each
+        | entry registers a real route + a lightweight "in progress" page so
+        | every navigation link opens. Registered before the resource routes
+        | below so paths such as guests/history are not swallowed by the
+        | {guest} / {reservation} wildcards.
+        */
+        $placeholders = [
+            // Reservations
+            ['reservations/pending', 'reservations.pending', 'Pending Reservations', 'clock'],
+            ['reservations/cancelled', 'reservations.cancelled', 'Cancelled Reservations', 'x'],
+            ['checkouts', 'checkouts.index', 'Check-out', 'door'],
+            ['calendar/availability', 'calendar.availability', 'Availability Calendar', 'calendar'],
+
+            // Guests
+            ['guests/directory', 'guests.directory', 'Guest Directory', 'list'],
+            ['guests/history', 'guests.history', 'Guest History', 'clock'],
+            ['guests/vip', 'guests.vip', 'VIP Guests', 'star'],
+            ['guests/communications', 'guests.communications', 'Guest Communications', 'chat'],
+
+            // Revenue
+            ['revenue/overview', 'revenue.overview', 'Revenue Overview', 'chart'],
+            ['revenue/monthly', 'revenue.monthly', 'Monthly Revenue', 'chart'],
+            ['revenue/by-booking', 'revenue.by-booking', 'Revenue by Booking', 'chart'],
+            ['revenue/occupancy', 'revenue.occupancy', 'Occupancy Rate', 'percent'],
+            ['revenue/adr', 'revenue.adr', 'Average Daily Rate (ADR)', 'dollar'],
+            ['revenue/revpar', 'revenue.revpar', 'RevPAR', 'percent'],
+            ['revenue/forecast', 'revenue.forecast', 'Revenue Forecast', 'chart'],
+
+            // Operations
+            ['rooms', 'rooms.index', 'Room & Villa Management', 'bed'],
+            ['rooms/status', 'rooms.status', 'Room Status', 'door'],
+            ['housekeeping/schedule', 'housekeeping.schedule', 'Cleaning Schedule', 'calendar'],
+            ['maintenance/schedule', 'maintenance.schedule', 'Maintenance Schedule', 'calendar'],
+            ['incidents', 'incidents.index', 'Incident Reports', 'warning'],
+
+            // Finance
+            ['finance/overview', 'finance.overview', 'Financial Overview', 'coins'],
+            ['receipts', 'receipts.index', 'Receipts', 'receipt'],
+            ['refunds', 'refunds.index', 'Refunds', 'sync'],
+            ['accounts', 'accounts.index', 'Accounts', 'wallet'],
+
+            // Team
+            ['departments', 'departments.index', 'Departments', 'layers'],
+            ['attendance', 'attendance.index', 'Attendance', 'clock'],
+            ['staff-activity', 'staff.activity', 'Staff Activity', 'clipboard'],
+            ['tasks', 'tasks.index', 'Task Assignments', 'check'],
+
+            // System
+            ['website', 'website.index', 'Website Management', 'globe'],
+            ['notification-settings', 'notifications.index', 'Notification Settings', 'bell'],
+            ['communication-settings', 'settings.communication', 'Email & SMS Settings', 'mail'],
+            ['payment-gateway', 'settings.payment-gateway', 'Payment Gateway', 'card'],
+            ['backup', 'backup.index', 'Backup & Restore', 'download'],
+            ['system-config', 'system.index', 'System Configuration', 'cog'],
+        ];
+
+        foreach ($placeholders as [$uri, $name, $title, $icon]) {
+            Route::view($uri, 'admin.placeholder', ['title' => $title, 'icon' => $icon])->name($name);
+        }
+
         /* M2 — Reservations & Calendar */
         Route::middleware('role:owner,manager,receptionist')->group(function () {
             Route::get('calendar', [CalendarController::class, 'index'])->name('calendar.index');
