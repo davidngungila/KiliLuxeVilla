@@ -129,6 +129,10 @@ input, select, textarea { font-family: inherit; }
 .sidebar.collapsed .sb-item .badge { display: none; }
 .sidebar.collapsed .sb-item { justify-content: center; }
 
+/* Standalone primary link (Dashboard) — sits above the grouped navigation, no header. */
+.sb-item-primary { font-weight: 600; margin-bottom: 10px; }
+.sb-item-primary.active::before { left: -12px; }
+
 .sb-footer { padding: 14px 20px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); flex: none; }
 .sb-user { display: flex; align-items: center; gap: 11px; }
 .sb-avatar {

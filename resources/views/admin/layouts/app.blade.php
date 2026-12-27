@@ -2,15 +2,11 @@
     $brand = config('site.brand');
     $user = auth()->user();
 
+    // Primary link shown above the grouped navigation — no section header.
+    $primaryItem = ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'icon' => 'home', 'match' => 'admin.dashboard', 'module' => 'dashboard'];
+
     // Grouped MIS navigation. Each item carries a module key used for RBAC gating.
     $navGroups = [
-        [
-            'label' => 'Overview',
-            'icon' => 'home',
-            'items' => [
-                ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'icon' => 'home', 'match' => 'admin.dashboard', 'module' => 'dashboard'],
-            ],
-        ],
         [
             'label' => 'Reservations',
             'icon' => 'calendar',
@@ -88,11 +84,13 @@
     $activeGroupId = $activeGroup ? \Illuminate\Support\Str::slug($activeGroup['label']) : null;
 
     // Flat index of accessible pages for the topbar quick search.
-    $searchIndex = collect($navGroups)
-        ->flatMap(fn ($g) => collect($g['items'])->filter($accessible)->map(fn ($i) => [
+    $searchIndex = collect([$primaryItem])
+        ->merge(collect($navGroups)->flatMap(fn ($g) => $g['items']))
+        ->filter($accessible)
+        ->map(fn ($i) => [
             'label' => html_entity_decode($i['label']),
             'url' => route($i['route']),
-        ]))
+        ])
         ->values();
 @endphp
 <!DOCTYPE html>
@@ -140,6 +138,13 @@
         </div>
 
         <nav class="sb-nav" x-data="{ open: @js($activeGroupId) }">
+            @if ($accessible($primaryItem))
+                <a href="{{ route($primaryItem['route']) }}"
+                   class="sb-item sb-item-primary {{ request()->routeIs($primaryItem['match']) ? 'active' : '' }}">
+                    <x-admin.icon :name="$primaryItem['icon']" />
+                    <span>{!! $primaryItem['label'] !!}</span>
+                </a>
+            @endif
             @foreach ($navGroups as $group)
                 @continue (! $groupHasAccess($group))
                 @php $groupId = \Illuminate\Support\Str::slug($group['label']); @endphp
