@@ -9,6 +9,12 @@
 @endsection
 
 @section('content')
+    @php $activeView = request('view', 'all'); @endphp
+    @include('admin.partials.module-tabs')
+
+    @if ($activeView !== 'all')
+        @include('admin.partials.in-progress')
+    @else
     <x-admin.card :padding="'p-4'">
         <form method="GET" class="flex flex-wrap items-center gap-3">
             <div class="relative min-w-[14rem] flex-1">
@@ -101,4 +107,5 @@
             <div class="border-t border-black/5 px-5 py-3">{{ $guests->links() }}</div>
         @endif
     </x-admin.card>
+    @endif
 @endsection

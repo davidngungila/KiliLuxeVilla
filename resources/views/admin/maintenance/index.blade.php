@@ -9,6 +9,12 @@
 @endsection
 
 @section('content')
+    @php $activeView = request('view', 'requests'); @endphp
+    @include('admin.partials.module-tabs')
+
+    @if ($activeView !== 'requests')
+        @include('admin.partials.in-progress')
+    @else
     <div class="grid gap-4 sm:grid-cols-2">
         <x-admin.stat label="Overdue" :value="$overdue" icon="warning" tone="red" hint="Past due and not yet resolved" />
         <x-admin.stat label="Scheduled · next 30 days" :value="$upcoming" icon="calendar" tone="amber" hint="Preventive service coming up" />
@@ -138,4 +144,5 @@
             </div>
         @endif
     </x-admin.card>
+    @endif
 @endsection

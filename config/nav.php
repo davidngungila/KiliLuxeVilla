@@ -39,11 +39,18 @@ return [
         [
             'label' => 'Guests',
             'icon' => 'users',
+            // Directory / history / VIP are served by the one guests page below
+            // through in-page tabs, so they are not separate pages.
             'items' => [
-                ['label' => 'All Guests', 'route' => 'admin.guests.index', 'icon' => 'users', 'match' => 'admin.guests.index', 'module' => 'guests'],
-                ['label' => 'Guest Directory', 'route' => 'admin.guests.directory', 'icon' => 'list', 'match' => 'admin.guests.directory', 'module' => 'guests'],
-                ['label' => 'Guest History', 'route' => 'admin.guests.history', 'icon' => 'clock', 'match' => 'admin.guests.history', 'module' => 'guests'],
-                ['label' => 'VIP Guests', 'route' => 'admin.guests.vip', 'icon' => 'star', 'match' => 'admin.guests.vip', 'module' => 'guests'],
+                [
+                    'label' => 'Guests', 'route' => 'admin.guests.index', 'icon' => 'users', 'match' => 'admin.guests.index', 'module' => 'guests',
+                    'tabs' => [
+                        ['label' => 'All Guests', 'view' => 'all'],
+                        ['label' => 'Directory', 'view' => 'directory'],
+                        ['label' => 'History', 'view' => 'history'],
+                        ['label' => 'VIP', 'view' => 'vip'],
+                    ],
+                ],
                 ['label' => 'Guest Reviews', 'route' => 'admin.feedback.index', 'icon' => 'star', 'match' => 'admin.feedback.index', 'module' => 'feedback'],
                 ['label' => 'Guest Communications', 'route' => 'admin.guests.communications', 'icon' => 'chat', 'match' => 'admin.guests.communications', 'module' => 'guests'],
             ],
@@ -51,27 +58,48 @@ return [
         [
             'label' => 'Revenue',
             'icon' => 'dollar',
+            // One reporting hub; every revenue/occupancy metric is a tab.
             'items' => [
-                ['label' => 'Revenue Overview', 'route' => 'admin.revenue.overview', 'icon' => 'chart', 'match' => 'admin.revenue.overview', 'module' => 'reports'],
-                ['label' => 'Daily Revenue', 'route' => 'admin.payments.daily', 'icon' => 'chart', 'match' => 'admin.payments.daily', 'module' => 'payments'],
-                ['label' => 'Monthly Revenue', 'route' => 'admin.revenue.monthly', 'icon' => 'chart', 'match' => 'admin.revenue.monthly', 'module' => 'reports'],
-                ['label' => 'Revenue by Booking', 'route' => 'admin.revenue.by-booking', 'icon' => 'chart', 'match' => 'admin.revenue.by-booking', 'module' => 'reports'],
-                ['label' => 'Occupancy Rate', 'route' => 'admin.revenue.occupancy', 'icon' => 'percent', 'match' => 'admin.revenue.occupancy', 'module' => 'reports'],
-                ['label' => 'Average Daily Rate (ADR)', 'route' => 'admin.revenue.adr', 'icon' => 'dollar', 'match' => 'admin.revenue.adr', 'module' => 'reports'],
-                ['label' => 'RevPAR', 'route' => 'admin.revenue.revpar', 'icon' => 'percent', 'match' => 'admin.revenue.revpar', 'module' => 'reports'],
-                ['label' => 'Revenue Forecast', 'route' => 'admin.revenue.forecast', 'icon' => 'chart', 'match' => 'admin.revenue.forecast', 'module' => 'reports'],
+                [
+                    'label' => 'Revenue & Reports', 'route' => 'admin.revenue.overview', 'icon' => 'chart', 'match' => 'admin.revenue.overview', 'module' => 'reports',
+                    'tabs' => [
+                        ['label' => 'Overview', 'view' => 'overview'],
+                        ['label' => 'Daily', 'route' => 'admin.payments.daily'],
+                        ['label' => 'Monthly', 'view' => 'monthly'],
+                        ['label' => 'By Booking', 'view' => 'by-booking'],
+                        ['label' => 'Occupancy', 'view' => 'occupancy'],
+                        ['label' => 'ADR', 'view' => 'adr'],
+                        ['label' => 'RevPAR', 'view' => 'revpar'],
+                        ['label' => 'Forecast', 'view' => 'forecast'],
+                    ],
+                ],
             ],
         ],
         [
             'label' => 'Operations',
             'icon' => 'wrench',
             'items' => [
-                ['label' => 'Room & Villa Management', 'route' => 'admin.rooms.index', 'icon' => 'bed', 'match' => 'admin.rooms.index', 'module' => 'housekeeping'],
-                ['label' => 'Room Status', 'route' => 'admin.rooms.status', 'icon' => 'door', 'match' => 'admin.rooms.status', 'module' => 'housekeeping'],
-                ['label' => 'Housekeeping', 'route' => 'admin.housekeeping.index', 'icon' => 'broom', 'match' => 'admin.housekeeping.index', 'module' => 'housekeeping'],
-                ['label' => 'Cleaning Schedule', 'route' => 'admin.housekeeping.schedule', 'icon' => 'calendar', 'match' => 'admin.housekeeping.schedule', 'module' => 'housekeeping'],
-                ['label' => 'Maintenance Requests', 'route' => 'admin.maintenance.index', 'icon' => 'wrench', 'match' => 'admin.maintenance.index', 'module' => 'maintenance'],
-                ['label' => 'Maintenance Schedule', 'route' => 'admin.maintenance.schedule', 'icon' => 'calendar', 'match' => 'admin.maintenance.schedule', 'module' => 'maintenance'],
+                [
+                    'label' => 'Rooms', 'route' => 'admin.rooms.index', 'icon' => 'bed', 'match' => 'admin.rooms.index', 'module' => 'housekeeping',
+                    'tabs' => [
+                        ['label' => 'Rooms & Villas', 'view' => 'rooms'],
+                        ['label' => 'Room Status', 'view' => 'status'],
+                    ],
+                ],
+                [
+                    'label' => 'Housekeeping', 'route' => 'admin.housekeeping.index', 'icon' => 'broom', 'match' => 'admin.housekeeping.index', 'module' => 'housekeeping',
+                    'tabs' => [
+                        ['label' => 'Tasks', 'view' => 'tasks'],
+                        ['label' => 'Cleaning Schedule', 'view' => 'schedule'],
+                    ],
+                ],
+                [
+                    'label' => 'Maintenance', 'route' => 'admin.maintenance.index', 'icon' => 'wrench', 'match' => 'admin.maintenance.index', 'module' => 'maintenance',
+                    'tabs' => [
+                        ['label' => 'Requests', 'view' => 'requests'],
+                        ['label' => 'Schedule', 'view' => 'schedule'],
+                    ],
+                ],
                 ['label' => 'Inventory & Supplies', 'route' => 'admin.inventory.index', 'icon' => 'box', 'match' => 'admin.inventory.index', 'module' => 'inventory'],
                 ['label' => 'Incident Reports', 'route' => 'admin.incidents.index', 'icon' => 'warning', 'match' => 'admin.incidents.index', 'module' => 'maintenance'],
             ],
@@ -79,13 +107,18 @@ return [
         [
             'label' => 'Finance',
             'icon' => 'coins',
+            // Receipts and refunds are tabs on the payments page.
             'items' => [
-                ['label' => 'Financial Overview', 'route' => 'admin.finance.overview', 'icon' => 'coins', 'match' => 'admin.finance.overview', 'module' => 'reports'],
-                ['label' => 'Payments', 'route' => 'admin.payments.index', 'icon' => 'card', 'match' => 'admin.payments.index', 'module' => 'payments'],
+                [
+                    'label' => 'Payments', 'route' => 'admin.payments.index', 'icon' => 'card', 'match' => 'admin.payments.index', 'module' => 'payments',
+                    'tabs' => [
+                        ['label' => 'Payments', 'view' => 'payments'],
+                        ['label' => 'Receipts', 'view' => 'receipts'],
+                        ['label' => 'Refunds', 'view' => 'refunds'],
+                    ],
+                ],
                 ['label' => 'Expenses', 'route' => 'admin.expenses.index', 'icon' => 'coins', 'match' => 'admin.expenses.index', 'module' => 'expenses'],
                 ['label' => 'Invoices', 'route' => 'admin.invoices.index', 'icon' => 'receipt', 'match' => 'admin.invoices.index', 'module' => 'invoices'],
-                ['label' => 'Receipts', 'route' => 'admin.receipts.index', 'icon' => 'receipt', 'match' => 'admin.receipts.index', 'module' => 'payments'],
-                ['label' => 'Refunds', 'route' => 'admin.refunds.index', 'icon' => 'sync', 'match' => 'admin.refunds.index', 'module' => 'payments'],
                 ['label' => 'Accounts', 'route' => 'admin.accounts.index', 'icon' => 'wallet', 'match' => 'admin.accounts.index', 'module' => 'expenses'],
                 ['label' => 'Financial Reports', 'route' => 'admin.reports.index', 'icon' => 'chart', 'match' => 'admin.reports.index', 'module' => 'reports'],
             ],
@@ -93,12 +126,23 @@ return [
         [
             'label' => 'Team',
             'icon' => 'user',
+            // Departments and staff activity are tabs on the staff / attendance pages.
             'items' => [
-                ['label' => 'Staff Directory', 'route' => 'admin.staff.index', 'icon' => 'users', 'match' => 'admin.staff.index', 'module' => 'staff'],
-                ['label' => 'Departments', 'route' => 'admin.departments.index', 'icon' => 'layers', 'match' => 'admin.departments.index', 'module' => 'staff'],
+                [
+                    'label' => 'Staff', 'route' => 'admin.staff.index', 'icon' => 'users', 'match' => 'admin.staff.index', 'module' => 'staff',
+                    'tabs' => [
+                        ['label' => 'Staff Directory', 'view' => 'staff'],
+                        ['label' => 'Departments', 'view' => 'departments'],
+                    ],
+                ],
+                [
+                    'label' => 'Attendance', 'route' => 'admin.attendance.index', 'icon' => 'clock', 'match' => 'admin.attendance.index', 'module' => 'staff',
+                    'tabs' => [
+                        ['label' => 'Attendance', 'view' => 'attendance'],
+                        ['label' => 'Staff Activity', 'view' => 'activity'],
+                    ],
+                ],
                 ['label' => 'Roles & Permissions', 'route' => 'admin.roles.index', 'icon' => 'shield', 'match' => 'admin.roles.index', 'module' => 'users'],
-                ['label' => 'Attendance', 'route' => 'admin.attendance.index', 'icon' => 'clock', 'match' => 'admin.attendance.index', 'module' => 'staff'],
-                ['label' => 'Staff Activity', 'route' => 'admin.staff.activity', 'icon' => 'clipboard', 'match' => 'admin.staff.activity', 'module' => 'staff'],
                 ['label' => 'Task Assignments', 'route' => 'admin.tasks.index', 'icon' => 'check', 'match' => 'admin.tasks.index', 'module' => 'staff'],
             ],
         ],

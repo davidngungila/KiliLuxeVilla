@@ -9,6 +9,12 @@
 @endsection
 
 @section('content')
+    @php $activeView = request('view', 'tasks'); @endphp
+    @include('admin.partials.module-tabs')
+
+    @if ($activeView !== 'tasks')
+        @include('admin.partials.in-progress')
+    @else
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-admin.stat label="Open tasks" :value="$stats['open']" icon="broom" tone="brand" />
         <x-admin.stat label="Dirty" :value="$stats['dirty']" icon="warning" tone="red" />
@@ -167,4 +173,5 @@
             <button type="submit" class="btn btn-green"><x-admin.icon name="plus" class="h-4 w-4" /> Add item</button>
         </form>
     </x-admin.card>
+    @endif
 @endsection

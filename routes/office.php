@@ -80,38 +80,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
             // handled by the single reservations page (admin.reservations.index),
             // so they are not registered as separate pages.
 
-            // Guests
-            'guests/directory' => 'guests.directory',
-            'guests/history' => 'guests.history',
-            'guests/vip' => 'guests.vip',
+            // Guests — directory / history / VIP are in-page tabs on
+            // admin.guests.index.
             'guests/communications' => 'guests.communications',
 
-            // Revenue
+            // Revenue — one reporting hub; metrics are in-page tabs.
             'revenue/overview' => 'revenue.overview',
-            'revenue/monthly' => 'revenue.monthly',
-            'revenue/by-booking' => 'revenue.by-booking',
-            'revenue/occupancy' => 'revenue.occupancy',
-            'revenue/adr' => 'revenue.adr',
-            'revenue/revpar' => 'revenue.revpar',
-            'revenue/forecast' => 'revenue.forecast',
 
-            // Operations
+            // Operations — room status, cleaning schedule and maintenance
+            // schedule are in-page tabs.
             'rooms' => 'rooms.index',
-            'rooms/status' => 'rooms.status',
-            'housekeeping/schedule' => 'housekeeping.schedule',
-            'maintenance/schedule' => 'maintenance.schedule',
             'incidents' => 'incidents.index',
 
-            // Finance
-            'finance/overview' => 'finance.overview',
-            'receipts' => 'receipts.index',
-            'refunds' => 'refunds.index',
+            // Finance — receipts and refunds are tabs on admin.payments.index.
             'accounts' => 'accounts.index',
 
-            // Team
-            'departments' => 'departments.index',
+            // Team — departments and staff activity are in-page tabs.
             'attendance' => 'attendance.index',
-            'staff-activity' => 'staff.activity',
             'tasks' => 'tasks.index',
 
             // System
