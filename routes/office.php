@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Management portal — office.kililuxevilla.co.tz
+| Management portal — office.kililuxevilla.com
 |--------------------------------------------------------------------------
 | The portal root redirects into the management system. The admin routes
 | keep their existing names and stay reachable on every host, so the main

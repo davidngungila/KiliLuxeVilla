@@ -16,7 +16,7 @@ return [
     | host, so existing www / IP / local access keeps working.
     */
     'domains' => [
-        'office' => env('OFFICE_DOMAIN', 'office.kililuxevilla.co.tz'),
+        'office' => env('OFFICE_DOMAIN', 'office.kililuxevilla.com'),
     ],
 
     'brand' => [

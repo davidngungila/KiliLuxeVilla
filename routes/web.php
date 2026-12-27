@@ -8,7 +8,7 @@
 | each surface stays easy to reason about. See:
 |
 |   routes/public.php — the public marketing website (any host)
-|   routes/office.php — the management portal (office.kililuxevilla.co.tz)
+|   routes/office.php — the management portal (office.kililuxevilla.com)
 */
 
 require __DIR__.'/public.php';
