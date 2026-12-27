@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\KeywordController;
 use App\Http\Controllers\Admin\MaintenanceController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\PlaceholderController;
 use App\Http\Controllers\Admin\RateController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReservationController;
@@ -69,62 +70,63 @@ Route::prefix('admin')->name('admin.')->group(function () {
         |------------------------------------------------------------------
         | These modules are exposed in the sidebar but not built yet. Each
         | entry registers a real route + a lightweight "in progress" page so
-        | every navigation link opens. Registered before the resource routes
-        | below so paths such as guests/history are not swallowed by the
-        | {guest} / {reservation} wildcards.
+        | every navigation link opens. The page title, icon and section links
+        | are resolved from config/nav.php. Registered before the resource
+        | routes below so paths such as guests/history are not swallowed by
+        | the {guest} / {reservation} wildcards.
         */
         $placeholders = [
             // Reservations
-            ['reservations/pending', 'reservations.pending', 'Pending Reservations', 'clock'],
-            ['reservations/cancelled', 'reservations.cancelled', 'Cancelled Reservations', 'x'],
-            ['checkouts', 'checkouts.index', 'Check-out', 'door'],
-            ['calendar/availability', 'calendar.availability', 'Availability Calendar', 'calendar'],
+            'reservations/pending' => 'reservations.pending',
+            'reservations/cancelled' => 'reservations.cancelled',
+            'checkouts' => 'checkouts.index',
+            'calendar/availability' => 'calendar.availability',
 
             // Guests
-            ['guests/directory', 'guests.directory', 'Guest Directory', 'list'],
-            ['guests/history', 'guests.history', 'Guest History', 'clock'],
-            ['guests/vip', 'guests.vip', 'VIP Guests', 'star'],
-            ['guests/communications', 'guests.communications', 'Guest Communications', 'chat'],
+            'guests/directory' => 'guests.directory',
+            'guests/history' => 'guests.history',
+            'guests/vip' => 'guests.vip',
+            'guests/communications' => 'guests.communications',
 
             // Revenue
-            ['revenue/overview', 'revenue.overview', 'Revenue Overview', 'chart'],
-            ['revenue/monthly', 'revenue.monthly', 'Monthly Revenue', 'chart'],
-            ['revenue/by-booking', 'revenue.by-booking', 'Revenue by Booking', 'chart'],
-            ['revenue/occupancy', 'revenue.occupancy', 'Occupancy Rate', 'percent'],
-            ['revenue/adr', 'revenue.adr', 'Average Daily Rate (ADR)', 'dollar'],
-            ['revenue/revpar', 'revenue.revpar', 'RevPAR', 'percent'],
-            ['revenue/forecast', 'revenue.forecast', 'Revenue Forecast', 'chart'],
+            'revenue/overview' => 'revenue.overview',
+            'revenue/monthly' => 'revenue.monthly',
+            'revenue/by-booking' => 'revenue.by-booking',
+            'revenue/occupancy' => 'revenue.occupancy',
+            'revenue/adr' => 'revenue.adr',
+            'revenue/revpar' => 'revenue.revpar',
+            'revenue/forecast' => 'revenue.forecast',
 
             // Operations
-            ['rooms', 'rooms.index', 'Room & Villa Management', 'bed'],
-            ['rooms/status', 'rooms.status', 'Room Status', 'door'],
-            ['housekeeping/schedule', 'housekeeping.schedule', 'Cleaning Schedule', 'calendar'],
-            ['maintenance/schedule', 'maintenance.schedule', 'Maintenance Schedule', 'calendar'],
-            ['incidents', 'incidents.index', 'Incident Reports', 'warning'],
+            'rooms' => 'rooms.index',
+            'rooms/status' => 'rooms.status',
+            'housekeeping/schedule' => 'housekeeping.schedule',
+            'maintenance/schedule' => 'maintenance.schedule',
+            'incidents' => 'incidents.index',
 
             // Finance
-            ['finance/overview', 'finance.overview', 'Financial Overview', 'coins'],
-            ['receipts', 'receipts.index', 'Receipts', 'receipt'],
-            ['refunds', 'refunds.index', 'Refunds', 'sync'],
-            ['accounts', 'accounts.index', 'Accounts', 'wallet'],
+            'finance/overview' => 'finance.overview',
+            'receipts' => 'receipts.index',
+            'refunds' => 'refunds.index',
+            'accounts' => 'accounts.index',
 
             // Team
-            ['departments', 'departments.index', 'Departments', 'layers'],
-            ['attendance', 'attendance.index', 'Attendance', 'clock'],
-            ['staff-activity', 'staff.activity', 'Staff Activity', 'clipboard'],
-            ['tasks', 'tasks.index', 'Task Assignments', 'check'],
+            'departments' => 'departments.index',
+            'attendance' => 'attendance.index',
+            'staff-activity' => 'staff.activity',
+            'tasks' => 'tasks.index',
 
             // System
-            ['website', 'website.index', 'Website Management', 'globe'],
-            ['notification-settings', 'notifications.index', 'Notification Settings', 'bell'],
-            ['communication-settings', 'settings.communication', 'Email & SMS Settings', 'mail'],
-            ['payment-gateway', 'settings.payment-gateway', 'Payment Gateway', 'card'],
-            ['backup', 'backup.index', 'Backup & Restore', 'download'],
-            ['system-config', 'system.index', 'System Configuration', 'cog'],
+            'website' => 'website.index',
+            'notification-settings' => 'notifications.index',
+            'communication-settings' => 'settings.communication',
+            'payment-gateway' => 'settings.payment-gateway',
+            'backup' => 'backup.index',
+            'system-config' => 'system.index',
         ];
 
-        foreach ($placeholders as [$uri, $name, $title, $icon]) {
-            Route::view($uri, 'admin.placeholder', ['title' => $title, 'icon' => $icon])->name($name);
+        foreach ($placeholders as $uri => $name) {
+            Route::get($uri, [PlaceholderController::class, 'show'])->name($name);
         }
 
         /* M2 — Reservations & Calendar */
