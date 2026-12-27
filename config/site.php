@@ -10,6 +10,15 @@
 
 return [
 
+    /*
+    | The management portal is served from its own subdomain. Its root
+    | redirects into the management system. The public site answers on any
+    | host, so existing www / IP / local access keeps working.
+    */
+    'domains' => [
+        'office' => env('OFFICE_DOMAIN', 'office.kililuxevilla.co.tz'),
+    ],
+
     'brand' => [
         'name' => 'Kili Luxe Villa',
         'short' => 'Kili Luxe',
