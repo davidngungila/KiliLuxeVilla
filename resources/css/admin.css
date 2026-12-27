@@ -242,6 +242,39 @@ input, select, textarea { font-family: inherit; }
 .field-error { font-size: 12px; color: var(--danger); font-weight: 600; margin-top: 5px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
+/* ============================= AUTH / LOGIN ============================= */
+#loginScreen {
+    position: fixed; inset: 0; z-index: 1; overflow-y: auto;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px 20px;
+    background: var(--coffee-900);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 162, 76, 0.18), transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(194, 89, 43, 0.20), transparent 55%);
+}
+.login-card {
+    width: 100%; max-width: 420px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    box-shadow: var(--shadow-lg);
+}
+.login-mark {
+    width: 54px; height: 54px; border-radius: 14px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(155deg, var(--terracotta-600), var(--gold-500));
+    box-shadow: var(--shadow-md);
+}
+.login-card h1 { font-size: 26px; font-weight: 700; line-height: 1.15; }
+.login-sub { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin: 8px 0 26px; }
+.login-error {
+    display: none;
+    background: var(--danger-100); color: var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px; font-size: 13px; font-weight: 600;
+    margin-bottom: 20px;
+}
+
 /* ============================= FILTER BARS ============================= */
 /* Keep every filter control (search, selects, Filter, Reset, actions)
    on a single horizontal line instead of wrapping onto multiple rows. */
