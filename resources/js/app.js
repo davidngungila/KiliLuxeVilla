@@ -219,6 +219,8 @@ document.addEventListener(
         const attr = form.getAttribute('onsubmit') || '';
         if (!/confirm\s*\(/.test(attr)) return;
         e.preventDefault();
+        // Prevent the inline onsubmit from running so the native confirm() never shows.
+        e.stopPropagation();
         const match = attr.match(/confirm\s*\(\s*(['"])([\s\S]*?)\1/);
         window.AdminUI.confirmDelete(match ? match[2] : 'Are you sure you want to delete this?', form);
     },

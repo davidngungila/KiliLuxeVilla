@@ -10,6 +10,10 @@
 
     <meta name="theme-color" content="#0b8624">
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
+
     <x-seo-meta :seo="$seo" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

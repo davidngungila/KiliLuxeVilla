@@ -26,7 +26,7 @@
                             @endif
                         </div>
                     </div>
-                    <a href="{{ route('admin.guests.edit', $guest) }}" class="btn btn-outline ml-auto"><x-admin.icon name="edit" class="h-4 w-4" /> Edit</a>
+                    <a href="{{ route('admin.guests.edit', $guest) }}" class="btn btn-outline ml-auto" data-no-modal><x-admin.icon name="edit" class="h-4 w-4" /> Edit</a>
                 </div>
 
                 <div class="mt-5 grid gap-4 sm:grid-cols-2">

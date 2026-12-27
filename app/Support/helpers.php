@@ -82,6 +82,26 @@ if (! function_exists('setting')) {
     }
 }
 
+if (! function_exists('setting_secret')) {
+    /**
+     * Read an encrypted system setting (credentials/API keys) and decrypt it.
+     */
+    function setting_secret(string $key, mixed $default = null): mixed
+    {
+        $raw = \App\Models\Setting::get($key);
+
+        if ($raw === null || $raw === '') {
+            return $default;
+        }
+
+        try {
+            return \Illuminate\Support\Facades\Crypt::decryptString($raw);
+        } catch (\Throwable $e) {
+            return $default;
+        }
+    }
+}
+
 if (! function_exists('money')) {
     /**
      * Format a monetary amount using the configured currency.

@@ -13,6 +13,16 @@ return [
 
     'default_robots' => 'index,follow',
 
+    // Open Graph / Twitter defaults for the shared sharing image.
+    'og_locale' => 'en_US',
+    'og_image' => [
+        'width' => 1200,
+        'height' => 630,
+    ],
+
+    // @handle used for the twitter:site tag. Set to null to omit it.
+    'twitter_site' => '@kililuxevilla',
+
     'pages' => [
 
         'home' => [

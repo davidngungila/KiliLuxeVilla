@@ -27,8 +27,24 @@ class UserController extends Controller
         return view('admin.users.index', [
             'users' => $users,
             'roles' => config('mis.roles'),
-            'roleModules' => config('mis.role_modules'),
             'filters' => $request->only('role', 'active', 'q'),
+        ]);
+    }
+
+    public function roles(): View
+    {
+        return view('admin.roles.index', [
+            'roles' => config('mis.roles'),
+            'roleModules' => config('mis.role_modules'),
+        ]);
+    }
+
+    public function show(User $user): View
+    {
+        return view('admin.users.show', [
+            'user' => $user,
+            'roles' => config('mis.roles'),
+            'roleModules' => config('mis.role_modules'),
         ]);
     }
 

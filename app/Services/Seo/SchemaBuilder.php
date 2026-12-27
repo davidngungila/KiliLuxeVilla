@@ -42,13 +42,13 @@ class SchemaBuilder
         ]);
 
         $graph[] = $this->filter([
-            '@type' => $meta['schema_type'] ?: 'WebPage',
+            '@type' => $this->pageType($meta['schema_type'] ?? null),
             '@id' => $url.'#webpage',
             'url' => $url,
             'name' => $meta['title'],
             'description' => $meta['description'],
             'isPartOf' => ['@id' => $home.'#website'],
-            'inLanguage' => 'en',
+            'inLanguage' => config('app.locale', 'en'),
             'primaryImageOfPage' => $image ? ['@type' => 'ImageObject', 'url' => $image] : null,
         ]);
 
@@ -102,6 +102,18 @@ class SchemaBuilder
         }
 
         return ['@context' => 'https://schema.org', '@graph' => $graph];
+    }
+
+    /**
+     * Resolve a safe WebPage subtype for the page node. Types such as
+     * LodgingBusiness, FAQPage or Place describe *entities*, not the page
+     * itself, and get their own dedicated nodes below.
+     */
+    protected function pageType(?string $schemaType): string
+    {
+        $subtypes = ['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'ProfilePage', 'SearchResultsPage'];
+
+        return in_array($schemaType, $subtypes, true) ? $schemaType : 'WebPage';
     }
 
     /**

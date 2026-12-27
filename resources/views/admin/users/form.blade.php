@@ -14,8 +14,7 @@
 @endsection
 
 @section('content')
-    <div class="mx-auto max-w-2xl">
-        <form method="POST" action="{{ $action }}" class="rounded-2xl border border-black/5 bg-white p-6 shadow-soft sm:p-8">
+    <form method="POST" action="{{ $action }}" class="rounded-2xl border border-black/5 bg-white p-6 shadow-soft sm:p-8">
             @csrf
             @if ($isEdit)
                 @method('PUT')
@@ -67,5 +66,4 @@
                 <a href="{{ route('admin.users.index') }}" class="btn btn-ink-outline">Cancel</a>
             </div>
         </form>
-    </div>
 @endsection

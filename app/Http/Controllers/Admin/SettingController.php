@@ -30,6 +30,12 @@ class SettingController extends Controller
                     Setting::set($key, $request->boolean($key), $group, 'bool');
                 } elseif ($type === 'int') {
                     Setting::set($key, (int) $request->input($key, 0), $group, 'int');
+                } elseif ($type === 'secret') {
+                    // Blank input keeps the existing secret untouched.
+                    $incoming = trim((string) $request->input($key, ''));
+                    if ($incoming !== '') {
+                        Setting::set($key, encrypt($incoming), $group, 'secret');
+                    }
                 } else {
                     Setting::set($key, (string) $request->input($key, ''), $group, $type);
                 }
@@ -78,11 +84,28 @@ class SettingController extends Controller
                 'wifi_password' => ['label' => 'Wi-Fi password', 'type' => 'string'],
             ],
             'notifications' => [
-                'sms_sender_id' => ['label' => 'SMS sender ID', 'type' => 'string'],
-                'email_from_name' => ['label' => 'Email from name', 'type' => 'string', 'default' => config('site.brand.name')],
-                'email_from_address' => ['label' => 'Email from address', 'type' => 'string', 'default' => config('site.contact.email')],
                 'notify_owner_on_booking' => ['label' => 'Notify owner on new booking', 'type' => 'bool', 'default' => '1'],
                 'payment_reminder_days' => ['label' => 'Payment reminder (days before arrival)', 'type' => 'int', 'default' => 3],
+            ],
+            'communication' => [
+                // Email / SMTP delivery.
+                'email_enabled' => ['label' => 'Enable email delivery', 'type' => 'bool', 'default' => '1', 'hint' => 'Master switch for all outbound email.'],
+                'mail_mailer' => ['label' => 'Mail transport', 'type' => 'select', 'default' => 'smtp', 'options' => ['smtp' => 'SMTP', 'sendmail' => 'Sendmail', 'log' => 'Log (testing only)']],
+                'mail_host' => ['label' => 'SMTP host', 'type' => 'string', 'default' => config('mail.mailers.smtp.host'), 'hint' => 'e.g. smtp.mailgun.org or mail.kililuxevilla.com'],
+                'mail_port' => ['label' => 'SMTP port', 'type' => 'int', 'default' => (int) config('mail.mailers.smtp.port', 587), 'hint' => '587 (TLS), 465 (SSL) or 25.'],
+                'mail_encryption' => ['label' => 'Encryption', 'type' => 'select', 'default' => config('mail.mailers.smtp.encryption', 'tls'), 'options' => ['tls' => 'TLS', 'ssl' => 'SSL', 'none' => 'None (not recommended)']],
+                'mail_username' => ['label' => 'SMTP username', 'type' => 'string', 'default' => config('mail.mailers.smtp.username')],
+                'mail_password' => ['label' => 'SMTP password', 'type' => 'secret', 'hint' => 'Stored encrypted. Leave blank to keep the current password.'],
+                'mail_from_name' => ['label' => 'Email from name', 'type' => 'string', 'default' => config('site.brand.name')],
+                'mail_from_address' => ['label' => 'Email from address', 'type' => 'string', 'default' => config('site.contact.email')],
+
+                // SMS gateway.
+                'sms_enabled' => ['label' => 'Enable SMS delivery', 'type' => 'bool', 'hint' => 'Master switch for all outbound SMS.'],
+                'sms_provider' => ['label' => 'SMS provider', 'type' => 'select', 'default' => 'beem', 'options' => ['beem' => 'Beem Africa', 'nextsms' => 'NextSMS', 'twilio' => 'Twilio', 'africastalking' => "Africa's Talking", 'custom' => 'Custom / HTTP gateway']],
+                'sms_sender_id' => ['label' => 'SMS sender ID', 'type' => 'string', 'hint' => 'Approved alphanumeric sender, e.g. KILILUXE.'],
+                'sms_api_key' => ['label' => 'SMS API key', 'type' => 'secret', 'hint' => 'Stored encrypted. Leave blank to keep the current key.'],
+                'sms_api_secret' => ['label' => 'SMS API secret', 'type' => 'secret', 'hint' => 'Stored encrypted. Leave blank to keep the current secret.'],
+                'sms_api_url' => ['label' => 'SMS API endpoint', 'type' => 'string', 'hint' => 'Optional — custom gateway URL.'],
             ],
             'finance' => [
                 'tax_percent' => ['label' => 'Tax percent', 'type' => 'string', 'hint' => 'Applied to stays, e.g. 18'],

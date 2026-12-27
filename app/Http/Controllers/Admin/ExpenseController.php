@@ -7,10 +7,12 @@ use App\Models\Budget;
 use App\Models\Expense;
 use App\Models\Payment;
 use App\Models\Supplier;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -150,6 +152,28 @@ class ExpenseController extends Controller
 
             fclose($out);
         }, 'expenses-'.now()->format('Y-m-d').'.csv');
+    }
+
+    public function pdf(Request $request): Response
+    {
+        $expenses = $this->filtered($request)->get();
+
+        return Pdf::loadView('admin.expenses.pdf', [
+            'expenses' => $expenses,
+            'from' => $request->date('from'),
+            'to' => $request->date('to'),
+            'total' => (float) $expenses->sum('amount'),
+        ])->setOption('isPhpEnabled', true)
+            ->download('expenses-'.now()->format('Y-m-d').'.pdf');
+    }
+
+    public function document(Expense $expense): Response
+    {
+        $expense->loadMissing('supplier', 'recorder');
+
+        return Pdf::loadView('admin.expenses.document', ['expense' => $expense])
+            ->setOption('isPhpEnabled', true)
+            ->download('expense-'.$expense->getKey().'.pdf');
     }
 
     protected function filtered(Request $request): Builder

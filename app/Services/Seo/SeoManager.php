@@ -91,10 +91,37 @@ class SeoManager
         $meta['twitter_description'] = $meta['twitter_description'] ?: $meta['og_description'];
         $meta['twitter_image'] = $meta['twitter_image'] ?: $meta['og_image'];
 
+        // Keyword meta and Open Graph / Twitter refinements.
+        $meta['keywords'] = collect([$meta['focus_keyword'], ...(array) $meta['secondary_keywords']])
+            ->map(fn ($keyword) => trim((string) $keyword))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+        $meta['og_type'] = $this->ogType($meta['schema_type']);
+        $meta['og_locale'] = config('seo.og_locale', 'en_US');
+        $meta['image_alt'] = $meta['image_alt'] ?: $meta['title'];
+        $meta['og_image_width'] = (int) config('seo.og_image.width', 1200);
+        $meta['og_image_height'] = (int) config('seo.og_image.height', 630);
+        $meta['twitter_site'] = config('seo.twitter_site');
+
         $schema = $meta['schema_markup'] ?: $this->schema->build($pageKey, $meta);
         $meta['schema_json'] = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         return $meta;
+    }
+
+    /**
+     * Map a schema type to the closest Open Graph type.
+     */
+    protected function ogType(?string $schemaType): string
+    {
+        return match ($schemaType) {
+            'Article', 'BlogPosting', 'NewsArticle' => 'article',
+            'ImageGallery' => 'website',
+            'ProfilePage' => 'profile',
+            default => 'website',
+        };
     }
 
     protected function routeUrl(string $route): string

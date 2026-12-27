@@ -28,6 +28,7 @@ use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -42,6 +43,10 @@ Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/booking', [EnquiryController::class, 'storeBooking'])->name('booking.store');
 Route::post('/contact', [EnquiryController::class, 'storeContact'])->name('contact.store');
 Route::post('/newsletter', [EnquiryController::class, 'storeNewsletter'])->name('newsletter.store');
+
+/* SEO — sitemap & robots */
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 /*
 |--------------------------------------------------------------------------
@@ -154,6 +159,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         /* M10 — Expenses & accounting */
         Route::middleware('role:owner,manager,accountant')->group(function () {
             Route::get('expenses/export', [ExpenseController::class, 'export'])->name('expenses.export');
+            Route::get('expenses/pdf', [ExpenseController::class, 'pdf'])->name('expenses.pdf');
+            Route::get('expenses/{expense}/pdf', [ExpenseController::class, 'document'])->name('expenses.document');
             Route::resource('expenses', ExpenseController::class);
         });
 
@@ -183,7 +190,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         /* M15 — Users, security & audit */
         Route::middleware('role:owner')->group(function () {
-            Route::resource('users', UserController::class)->except(['show']);
+            Route::get('roles', [UserController::class, 'roles'])->name('roles.index');
+            Route::resource('users', UserController::class);
             Route::get('audit', [AuditController::class, 'index'])->name('audit.index');
         });
 

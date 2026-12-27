@@ -2,7 +2,7 @@
 
 @section('title', 'System settings')
 @section('heading', 'System settings')
-@section('subheading', 'Villa, stays, policies, notifications, finance & invoicing')
+@section('subheading', 'Villa, stays, policies, notifications, email & SMS, finance & invoicing')
 
 @php
     $tabs = [
@@ -10,6 +10,7 @@
         'stays' => ['label' => 'Stays', 'icon' => 'bed'],
         'policies' => ['label' => 'Policies', 'icon' => 'file'],
         'notifications' => ['label' => 'Notifications', 'icon' => 'bell'],
+        'communication' => ['label' => 'Communication', 'icon' => 'mail'],
         'finance' => ['label' => 'Finance', 'icon' => 'coins'],
         'invoice' => ['label' => 'Invoice', 'icon' => 'receipt'],
     ];
@@ -38,7 +39,10 @@
                     <div x-show="tab === '{{ $group }}'" x-cloak>
                         <div class="grid gap-5 sm:grid-cols-2">
                             @foreach ($fields as $key => $meta)
-                                @php $value = old($key, setting($key, $meta['default'] ?? '')); @endphp
+                                @php
+                                    $isSecret = ($meta['type'] ?? 'string') === 'secret';
+                                    $value = $isSecret ? '' : old($key, setting($key, $meta['default'] ?? ''));
+                                @endphp
 
                                 @switch($meta['type'])
                                     @case('bool')
@@ -80,6 +84,14 @@
                                     @case('int')
                                         <x-admin.field :label="$meta['label']" :name="$key" :hint="$meta['hint'] ?? null">
                                             <input type="number" name="{{ $key }}" value="{{ $value }}" class="input w-full">
+                                        </x-admin.field>
+                                        @break
+
+                                    @case('secret')
+                                        <x-admin.field :label="$meta['label']" :name="$key" :hint="$meta['hint'] ?? null">
+                                            <input type="password" name="{{ $key }}" value="" autocomplete="new-password"
+                                                   placeholder="{{ setting($key) ? '•••••••• (leave blank to keep)' : 'Not set' }}"
+                                                   class="input w-full font-mono">
                                         </x-admin.field>
                                         @break
 

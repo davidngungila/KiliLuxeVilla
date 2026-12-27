@@ -106,7 +106,8 @@ input, select, textarea { font-family: inherit; }
 .sb-section-title svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }
 .sb-caret { width: 15px; height: 15px; flex: none; opacity: 0.7; transition: transform 0.2s ease; }
 .sb-caret.open { transform: rotate(180deg); }
-.sb-group-items { display: flex; flex-direction: column; }
+.sb-group-items { display: flex; flex-direction: column; padding-left: 14px; }
+.sidebar.collapsed .sb-group-items { padding-left: 0; }
 .sidebar.collapsed .sb-section-label { display: none; }
 .sb-item {
     display: flex; align-items: center; gap: 13px; padding: 11px 12px; border-radius: 10px;
@@ -116,7 +117,7 @@ input, select, textarea { font-family: inherit; }
 .sb-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
 .sb-item.active { background: rgba(212, 162, 76, 0.16); color: var(--gold-500); }
 .sb-item.active::before {
-    content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
+    content: ""; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
     background: var(--gold-500);
 }
 .sb-item svg { width: 19px; height: 19px; flex: none; }

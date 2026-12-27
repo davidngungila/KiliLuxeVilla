@@ -6,37 +6,11 @@
 
 @section('content')
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <p class="max-w-2xl text-sm text-ink/55">Every account carries a role that gates its MIS modules. Owners have full access; other roles are limited to the modules listed below.</p>
+        <p class="max-w-2xl text-sm text-ink/55">Every account carries a role that gates its MIS modules. Owners have full access; other roles are limited to the modules on the <a href="{{ route('admin.roles.index') }}" class="font-bold text-brand hover:underline">Role access</a> page.</p>
         <a href="{{ route('admin.users.create') }}" class="btn btn-gold"><x-admin.icon name="plus" class="h-4 w-4" /> New user</a>
     </div>
 
-    <x-admin.card title="Role access" subtitle="Module permissions by role">
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($roles as $key => $label)
-                @php $modules = $roleModules[$key] ?? []; @endphp
-                <div class="rounded-xl border border-black/5 bg-sand/50 p-3">
-                    <p class="text-sm font-bold text-ink">{{ $label }}</p>
-                    @if (in_array('*', $modules, true))
-                        <p class="mt-1 text-xs text-ink/50">Full access to every module.</p>
-                    @else
-                        <div class="mt-2 flex flex-wrap gap-1">
-                            @forelse ($modules as $module)
-                                <span class="chip text-[0.68rem]">{{ ucfirst($module) }}</span>
-                            @empty
-                                <span class="text-xs text-ink/35">No modules assigned.</span>
-                            @endforelse
-                        </div>
-                    @endif
-                </div>
-            @endforeach
-        </div>
-        <p class="mt-4 flex items-start gap-2 text-xs text-ink/50">
-            <x-admin.icon name="warning" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
-            Accountants are restricted to the finance modules (invoices, payments, expenses, reports) as a read-only view — they cannot edit reservations, guests, staff or settings.
-        </p>
-    </x-admin.card>
-
-    <x-admin.card class="mt-6" :padding="'p-4'">
+    <x-admin.card :padding="'p-4'">
         <form method="GET" class="flex flex-wrap items-center gap-3">
             <div class="relative min-w-[14rem] flex-1">
                 <x-admin.icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/30" />
@@ -80,7 +54,7 @@
                         @foreach ($users as $user)
                             <tr class="transition hover:bg-sand/60">
                                 <td class="px-5 py-3">
-                                    <p class="font-bold text-ink">{{ $user->name }}{{ $user->id === auth()->id() ? ' (you)' : '' }}</p>
+                                    <a href="{{ route('admin.users.show', $user) }}" class="font-bold text-ink hover:text-brand">{{ $user->name }}{{ $user->id === auth()->id() ? ' (you)' : '' }}</a>
                                     <p class="text-xs text-ink/45">{{ $user->email }}</p>
                                 </td>
                                 <td class="px-5 py-3"><x-admin.badge tone="purple">{{ $user->roleLabel() }}</x-admin.badge></td>
@@ -95,7 +69,8 @@
                                 <td class="px-5 py-3 text-xs text-ink/55">{{ $user->last_login_at ? $user->last_login_at->format('j M Y H:i') : '—' }}</td>
                                 <td class="px-5 py-3">
                                     <div class="flex items-center justify-end gap-1">
-                                        <a href="{{ route('admin.users.edit', $user) }}" class="icon-action" title="Edit"><x-admin.icon name="edit" class="h-4 w-4" /></a>
+                                        <a href="{{ route('admin.users.show', $user) }}" class="icon-action" title="View"><x-admin.icon name="eye" class="h-4 w-4" /></a>
+                                        <a href="{{ route('admin.users.edit', $user) }}" data-no-modal class="icon-action" title="Edit"><x-admin.icon name="edit" class="h-4 w-4" /></a>
                                         @if ($user->id !== auth()->id())
                                             <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Remove this user?')">
                                                 @csrf

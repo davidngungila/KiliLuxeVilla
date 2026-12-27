@@ -90,7 +90,7 @@
                                 <td class="px-5 py-3">
                                     <div class="flex items-center justify-end gap-1">
                                         <a href="{{ route('admin.guests.show', $guest) }}" class="icon-action" title="View"><x-admin.icon name="eye" class="h-4 w-4" /></a>
-                                        <a href="{{ route('admin.guests.edit', $guest) }}" class="icon-action" title="Edit"><x-admin.icon name="edit" class="h-4 w-4" /></a>
+                                        <a href="{{ route('admin.guests.edit', $guest) }}" class="icon-action" title="Edit" data-no-modal><x-admin.icon name="edit" class="h-4 w-4" /></a>
                                     </div>
                                 </td>
                             </tr>

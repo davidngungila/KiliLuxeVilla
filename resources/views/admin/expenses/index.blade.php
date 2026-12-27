@@ -6,6 +6,7 @@
 
 @section('actions')
     <a href="{{ route('admin.expenses.export', request()->query()) }}" data-no-loader class="btn btn-soft"><x-admin.icon name="download" class="h-4 w-4" /> Export CSV</a>
+    <a href="{{ route('admin.expenses.pdf', request()->query()) }}" data-no-loader class="btn btn-soft"><x-admin.icon name="download" class="h-4 w-4" /> Export PDF</a>
     <a href="{{ route('admin.expenses.create') }}" class="btn btn-primary"><x-admin.icon name="plus" class="h-4 w-4" /> New expense</a>
 @endsection
 
@@ -105,6 +106,7 @@
                                         <td class="px-5 py-3">
                                             <div class="flex items-center justify-end gap-1">
                                                 <a href="{{ route('admin.expenses.show', $expense) }}" class="icon-action" title="View"><x-admin.icon name="eye" class="h-4 w-4" /></a>
+                                                <a href="{{ route('admin.expenses.document', $expense) }}" data-no-loader class="icon-action" title="Download PDF"><x-admin.icon name="download" class="h-4 w-4" /></a>
                                                 <a href="{{ route('admin.expenses.edit', $expense) }}" class="icon-action" title="Edit"><x-admin.icon name="edit" class="h-4 w-4" /></a>
                                                 <form method="POST" action="{{ route('admin.expenses.destroy', $expense) }}" onsubmit="return confirm('Delete this expense?')">
                                                     @csrf

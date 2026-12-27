@@ -72,6 +72,7 @@
                 ['label' => 'SEO', 'route' => 'admin.seo.index', 'icon' => 'search', 'match' => 'admin.seo.*', 'module' => 'seo'],
                 ['label' => 'Keywords', 'route' => 'admin.keywords.index', 'icon' => 'tag', 'match' => 'admin.keywords.*', 'module' => 'keywords'],
                 ['label' => 'Users', 'route' => 'admin.users.index', 'icon' => 'shield', 'match' => 'admin.users.*', 'module' => 'users'],
+                ['label' => 'Role access', 'route' => 'admin.roles.index', 'icon' => 'key', 'match' => 'admin.roles.*', 'module' => 'users'],
                 ['label' => 'Audit log', 'route' => 'admin.audit.index', 'icon' => 'clipboard', 'match' => 'admin.audit.*', 'module' => 'audit'],
                 ['label' => 'Settings', 'route' => 'admin.settings.index', 'icon' => 'cog', 'match' => 'admin.settings.*', 'module' => 'settings'],
             ],
@@ -102,6 +103,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex,nofollow">
     <title>@yield('title', 'Admin') · {{ $brand['name'] }}</title>
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

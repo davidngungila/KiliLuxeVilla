@@ -38,6 +38,7 @@
                     <p class="mt-4 rounded-xl bg-sand px-3 py-2 text-sm text-ink/70">{{ $expense->notes }}</p>
                 @endif
                 <div class="mt-5 flex flex-wrap gap-2">
+                    <a href="{{ route('admin.expenses.document', $expense) }}" data-no-loader class="btn btn-outline"><x-admin.icon name="download" class="h-4 w-4" /> Download PDF</a>
                     <a href="{{ route('admin.expenses.edit', $expense) }}" class="btn btn-outline"><x-admin.icon name="edit" class="h-4 w-4" /> Edit</a>
                 </div>
             </x-admin.card>
