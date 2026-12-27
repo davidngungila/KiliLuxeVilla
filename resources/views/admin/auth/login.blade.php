@@ -37,13 +37,13 @@
             box-shadow: var(--shadow-lg, 0 20px 48px rgba(42, 27, 16, 0.18));
         }
         .login-mark {
-            width: 54px; height: 54px; border-radius: 14px; margin-bottom: 20px;
+            width: 54px; height: 54px; border-radius: 14px; margin: 0 auto 20px;
             display: flex; align-items: center; justify-content: center;
             background: linear-gradient(155deg, var(--terracotta-600, #c2592b), var(--gold-500, #d4a24c));
             box-shadow: var(--shadow-md, 0 8px 24px rgba(42, 27, 16, 0.1));
         }
-        .login-card h1 { font-size: 26px; font-weight: 700; line-height: 1.15; }
-        .login-sub { font-size: 13.5px; color: var(--ink-soft, #6b5a48); line-height: 1.6; margin: 8px 0 26px; }
+        .login-card h1 { font-size: 26px; font-weight: 700; line-height: 1.15; text-align: center; }
+        .login-sub { font-size: 13.5px; color: var(--ink-soft, #6b5a48); line-height: 1.6; margin: 8px 0 26px; text-align: center; }
         .login-error {
             display: none;
             background: var(--danger-100, #f6dcda); color: var(--danger, #b33a3a);
