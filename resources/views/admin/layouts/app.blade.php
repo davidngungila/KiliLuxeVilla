@@ -145,7 +145,7 @@
     <style>
         .sidebar .sb-section-label { font-size: 15px; }
         .sidebar .sb-section-title svg { width: 20px; height: 20px; }
-        .sidebar .sb-item { font-size: 13px; }
+        .sidebar .sb-item { font-size: 13px; padding: 7px 12px; margin-bottom: 0; }
         .sidebar .sb-item svg { width: 17px; height: 17px; }
         .sidebar .sb-item-primary { font-size: 14.5px; }
     </style>

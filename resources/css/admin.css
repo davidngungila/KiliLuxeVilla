@@ -110,8 +110,8 @@ input, select, textarea { font-family: inherit; }
 .sidebar.collapsed .sb-group-items { padding-left: 0; }
 .sidebar.collapsed .sb-section-label { display: none; }
 .sb-item {
-    display: flex; align-items: center; gap: 13px; padding: 11px 12px; border-radius: 10px;
-    color: rgba(255, 255, 255, 0.62); font-size: 13px; font-weight: 500; margin-bottom: 2px;
+    display: flex; align-items: center; gap: 13px; padding: 7px 12px; border-radius: 10px;
+    color: rgba(255, 255, 255, 0.62); font-size: 13px; font-weight: 500; margin-bottom: 0px;
     position: relative; transition: background 0.15s, color 0.15s; white-space: nowrap;
 }
 .sb-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
