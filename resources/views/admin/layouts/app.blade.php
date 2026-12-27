@@ -65,6 +65,13 @@
         .section-dd-item { display: block; padding: 9px 12px; border-radius: 9px; color: var(--coffee-800); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
         .section-dd-item:hover { background: var(--sand-100); }
         .section-dd-item.active { background: var(--terracotta-600); color: #fff; font-weight: 600; }
+
+        /* Status tabs — every reservation state on one page. Single row, scrolls. */
+        .status-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; margin-bottom: 18px; padding-bottom: 4px; }
+        .status-tabs > .btn { flex: 0 0 auto; }
+        .status-tabs .tab-count { display: inline-block; margin-left: 7px; padding: 1px 8px; border-radius: 999px; background: rgba(28, 20, 12, 0.09); font-size: 11.5px; font-weight: 700; }
+        .status-tabs .btn-green .tab-count,
+        .status-tabs .btn-primary .tab-count { background: rgba(255, 255, 255, 0.28); }
     </style>
     @stack('head')
 </head>

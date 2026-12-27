@@ -223,6 +223,13 @@ input, select, textarea { font-family: inherit; }
 .section-dd-item:hover { background: var(--sand-100); }
 .section-dd-item.active { background: var(--terracotta-600); color: #fff; font-weight: 600; }
 
+/* Status tabs — every reservation state on one page. Single row, scrolls. */
+.status-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; white-space: nowrap; margin-bottom: 18px; padding-bottom: 4px; }
+.status-tabs > .btn { flex: 0 0 auto; }
+.status-tabs .tab-count { display: inline-block; margin-left: 7px; padding: 1px 8px; border-radius: 999px; background: rgba(28, 20, 12, 0.09); font-size: 11.5px; font-weight: 700; }
+.status-tabs .btn-green .tab-count,
+.status-tabs .btn-primary .tab-count { background: rgba(255, 255, 255, 0.28); }
+
 /* row / icon actions */
 .icon-action, .row-actions button {
     display: inline-flex; align-items: center; justify-content: center;

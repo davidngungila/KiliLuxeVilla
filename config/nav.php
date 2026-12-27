@@ -27,15 +27,13 @@ return [
         [
             'label' => 'Reservations',
             'icon' => 'calendar',
+            // Every reservation state (pending, cancelled, checked-in,
+            // checked-out…) is served by the one reservations page below, so
+            // they are not repeated here as separate pages.
             'items' => [
                 ['label' => 'All Reservations', 'route' => 'admin.reservations.index', 'icon' => 'list', 'match' => 'admin.reservations.index', 'module' => 'reservations'],
                 ['label' => 'New Reservation', 'route' => 'admin.reservations.create', 'icon' => 'plus', 'match' => 'admin.reservations.create', 'module' => 'reservations'],
                 ['label' => 'Reservation Calendar', 'route' => 'admin.calendar.index', 'icon' => 'calendar', 'match' => 'admin.calendar.index', 'module' => 'reservations'],
-                ['label' => 'Check-in', 'route' => 'admin.stays.index', 'icon' => 'key', 'match' => 'admin.stays.index', 'module' => 'stays'],
-                ['label' => 'Check-out', 'route' => 'admin.checkouts.index', 'icon' => 'door', 'match' => 'admin.checkouts.index', 'module' => 'stays'],
-                ['label' => 'Pending Reservations', 'route' => 'admin.reservations.pending', 'icon' => 'clock', 'match' => 'admin.reservations.pending', 'module' => 'reservations'],
-                ['label' => 'Cancelled Reservations', 'route' => 'admin.reservations.cancelled', 'icon' => 'x', 'match' => 'admin.reservations.cancelled', 'module' => 'reservations'],
-                ['label' => 'Availability Calendar', 'route' => 'admin.calendar.availability', 'icon' => 'calendar', 'match' => 'admin.calendar.availability', 'module' => 'calendar'],
             ],
         ],
         [

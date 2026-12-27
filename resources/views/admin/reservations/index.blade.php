@@ -10,18 +10,30 @@
 @endsection
 
 @section('content')
+    {{-- Every reservation state lives on this one page — pending, cancelled,
+         checked-in and checked-out are status filters, not separate pages. --}}
+    <div class="status-tabs">
+        <a href="{{ route('admin.reservations.index', array_filter(['q' => $filters['q'] ?? null, 'source' => $filters['source'] ?? null])) }}"
+           class="btn btn-sm {{ empty($filters['status']) ? 'btn-green' : 'btn-soft' }}">
+            All <span class="tab-count">{{ $total }}</span>
+        </a>
+        @foreach ($statuses as $key => $label)
+            <a href="{{ route('admin.reservations.index', array_filter(['status' => $key, 'q' => $filters['q'] ?? null, 'source' => $filters['source'] ?? null])) }}"
+               class="btn btn-sm {{ ($filters['status'] ?? '') === $key ? 'btn-green' : 'btn-soft' }}">
+                {{ $label }} <span class="tab-count">{{ (int) ($counts[$key] ?? 0) }}</span>
+            </a>
+        @endforeach
+    </div>
+
     <x-admin.card :padding="'p-4'">
         <form method="GET" class="flex flex-wrap items-center gap-3">
+            @if (! empty($filters['status']))
+                <input type="hidden" name="status" value="{{ $filters['status'] }}">
+            @endif
             <div class="relative min-w-[14rem] flex-1">
                 <x-admin.icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/30" />
                 <input type="text" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Search guest, reference, phone…" class="input w-full pl-9">
             </div>
-            <select name="status" class="input w-auto">
-                <option value="">All statuses</option>
-                @foreach ($statuses as $key => $label)
-                    <option value="{{ $key }}" @selected(($filters['status'] ?? '') === $key)>{{ $label }}</option>
-                @endforeach
-            </select>
             <select name="source" class="input w-auto">
                 <option value="">All sources</option>
                 @foreach ($sources as $key => $label)
@@ -73,6 +85,16 @@
                                 <td class="px-5 py-3 text-right font-mono text-xs font-bold {{ (float) $res->balance > 0 ? 'text-red-600' : 'text-brand' }}">{{ money($res->balance) }}</td>
                                 <td class="px-5 py-3">
                                     <div class="flex items-center justify-end gap-1">
+                                        {{-- Check-in / check-out shortcut, based on the booking's state. --}}
+                                        @if (in_array($res->status, ['pending', 'confirmed'], true) && ! $res->stay)
+                                            <form method="POST" action="{{ route('admin.stays.store') }}">
+                                                @csrf
+                                                <input type="hidden" name="reservation_id" value="{{ $res->id }}">
+                                                <button type="submit" class="icon-action" title="Check in"><x-admin.icon name="key" class="h-4 w-4" /></button>
+                                            </form>
+                                        @elseif ($res->status === 'checked_in' && $res->stay)
+                                            <a href="{{ route('admin.stays.show', $res->stay) }}" class="icon-action" title="Check out"><x-admin.icon name="door" class="h-4 w-4" /></a>
+                                        @endif
                                         <a href="{{ route('admin.reservations.show', $res) }}" class="icon-action" title="View"><x-admin.icon name="eye" class="h-4 w-4" /></a>
                                         <a href="{{ route('admin.reservations.edit', $res) }}" class="icon-action" title="Edit"><x-admin.icon name="edit" class="h-4 w-4" /></a>
                                     </div>

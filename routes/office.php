@@ -76,11 +76,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         | the {guest} / {reservation} wildcards.
         */
         $placeholders = [
-            // Reservations
-            'reservations/pending' => 'reservations.pending',
-            'reservations/cancelled' => 'reservations.cancelled',
-            'checkouts' => 'checkouts.index',
-            'calendar/availability' => 'calendar.availability',
+            // Reservations — pending / cancelled / check-in / check-out are all
+            // handled by the single reservations page (admin.reservations.index),
+            // so they are not registered as separate pages.
 
             // Guests
             'guests/directory' => 'guests.directory',

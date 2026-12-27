@@ -20,7 +20,7 @@ class ReservationController extends Controller
 {
     public function index(Request $request): View
     {
-        $reservations = Reservation::with('guest')
+        $reservations = Reservation::with(['guest', 'stay'])
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
             ->when($request->filled('source'), fn ($q) => $q->where('source', $request->string('source')))
             ->when($request->filled('q'), function ($q) use ($request) {
@@ -34,10 +34,18 @@ class ReservationController extends Controller
             ->paginate(20)
             ->withQueryString();
 
+        // One page covers every state, so surface a count per status tab.
+        $counts = Reservation::query()
+            ->selectRaw('status, count(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
         return view('admin.reservations.index', [
             'reservations' => $reservations,
             'statuses' => config('mis.reservation_statuses'),
             'sources' => config('mis.reservation_sources'),
+            'counts' => $counts,
+            'total' => (int) $counts->sum(),
             'filters' => $request->only('status', 'source', 'q'),
         ]);
     }
