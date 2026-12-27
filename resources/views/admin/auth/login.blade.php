@@ -17,6 +17,41 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/css/admin.css', 'resources/js/app.js'])
+
+    {{-- Login screen layout — kept inline so it never depends on a CSS rebuild. --}}
+    <style>
+        #loginScreen {
+            position: fixed; inset: 0; z-index: 1; overflow-y: auto;
+            display: flex; align-items: center; justify-content: center;
+            padding: 32px 20px;
+            background: var(--coffee-900, #2a1b10);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(212, 162, 76, 0.18), transparent 55%),
+                radial-gradient(circle at 85% 85%, rgba(194, 89, 43, 0.20), transparent 55%);
+        }
+        .login-card {
+            width: 100%; max-width: 420px;
+            background: var(--white, #fff);
+            border-radius: var(--radius-lg, 20px);
+            padding: 40px 36px;
+            box-shadow: var(--shadow-lg, 0 20px 48px rgba(42, 27, 16, 0.18));
+        }
+        .login-mark {
+            width: 54px; height: 54px; border-radius: 14px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(155deg, var(--terracotta-600, #c2592b), var(--gold-500, #d4a24c));
+            box-shadow: var(--shadow-md, 0 8px 24px rgba(42, 27, 16, 0.1));
+        }
+        .login-card h1 { font-size: 26px; font-weight: 700; line-height: 1.15; }
+        .login-sub { font-size: 13.5px; color: var(--ink-soft, #6b5a48); line-height: 1.6; margin: 8px 0 26px; }
+        .login-error {
+            display: none;
+            background: var(--danger-100, #f6dcda); color: var(--danger, #b33a3a);
+            border-radius: var(--radius-sm, 8px);
+            padding: 11px 14px; font-size: 13px; font-weight: 600;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body x-data>
 
