@@ -13,13 +13,21 @@
 
 @section('content')
     @if (($siblings ?? collect())->isNotEmpty())
-        {{-- Section links — one line, scrolls horizontally when they don't all fit. --}}
-        <div class="section-nav">
-            @foreach ($siblings as $sibling)
-                <a href="{{ $sibling['url'] }}" class="section-nav-link {{ $sibling['active'] ? 'active' : '' }}">
-                    {{ $sibling['label'] }}
-                </a>
-            @endforeach
+        {{-- Section pages — collapsed into a dropdown. --}}
+        <div class="section-dd" x-data="{ open: false }" @click.outside="open = false">
+            <button type="button" class="section-dd-btn" @click="open = !open" :aria-expanded="open.toString()">
+                <span>{{ $section ?? 'Section' }}</span>
+                <svg class="sb-caret" :class="open && 'open'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </button>
+            <div class="section-dd-menu" x-show="open" x-collapse x-cloak>
+                @foreach ($siblings as $sibling)
+                    <a href="{{ $sibling['url'] }}" class="section-dd-item {{ $sibling['active'] ? 'active' : '' }}">
+                        {{ $sibling['label'] }}
+                    </a>
+                @endforeach
+            </div>
         </div>
     @endif
 
