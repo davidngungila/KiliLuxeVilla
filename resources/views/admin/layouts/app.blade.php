@@ -140,6 +140,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/css/admin.css', 'resources/js/app.js'])
+    {{-- Sidebar typography hierarchy: main menu labels outrank their dropdown values.
+         Inline so it applies without a Vite rebuild (public/build is not deployed). --}}
+    <style>
+        .sidebar .sb-section-label { font-size: 15px; }
+        .sidebar .sb-section-title svg { width: 20px; height: 20px; }
+        .sidebar .sb-item { font-size: 13px; }
+        .sidebar .sb-item svg { width: 17px; height: 17px; }
+        .sidebar .sb-item-primary { font-size: 14.5px; }
+    </style>
     @stack('head')
 </head>
 <body
@@ -206,7 +215,7 @@
             <form method="POST" action="{{ route('admin.logout') }}" data-no-loader style="margin-top:10px;">
                 @csrf
                 <button type="submit" class="sb-item"
-                        style="width:100%;background:none;border:0;cursor:pointer;font:inherit;text-align:left;color:rgba(255,255,255,0.62);">
+                        style="width:100%;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left;">
                     <x-admin.icon name="logout" />
                     <span>Logout</span>
                 </button>
